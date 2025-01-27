@@ -2,3 +2,6 @@ name: Chaim Joseph A. Cordova
 nickname: Chaim
 
 I wanted to learn cloud computing so I joined the bootcamp
+
+
+As of the moment, I am currently unemployed. I am currently a 3rd year Computer Science student. I am open to learning new tools and technologies. I aspire to be a DevOps engineer or machine learning engineer someday. I am confident I can adapt well in the industry.
