@@ -1,2 +1,4 @@
 name: Chaim Joseph A. Cordova
 nickname: Chaim
+
+I wanted to learn cloud computing so I joined the bootcamp
