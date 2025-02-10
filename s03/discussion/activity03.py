@@ -20,9 +20,7 @@ def leap_year_checker():
 
     year = int(input("Please enter a year:\n"))
 
-    if year % 4 == 0 and year % 100 != 0:
-        is_leap = True
-    elif year % 400 == 0:
+    if year % 4 == 0 and year % 100 != 0 or year % 400 == 0:
         is_leap = True
     else:
         is_leap = False
