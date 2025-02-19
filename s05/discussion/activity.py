@@ -76,6 +76,7 @@ class Dog(Animal):
 	def make_sound(self):
 		print(f"Bark! Woof! Arf!")
 
+
 dog1 = Dog("Isis", "Dalmatian", 15)
 dog1.eat("Steak")
 dog1.make_sound()
