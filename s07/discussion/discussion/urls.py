@@ -19,6 +19,8 @@ from django.urls import path, include
 
 
 urlpatterns = [
+	# the include() allows us to reference other URL config. Whenever Django encounters include(), it chops off part of the URL matched to that point and send the remaining string to the included URLconfig
+	# /todolist/ - the base url to access endpoint located at todolist.urls
     path('todolist/', include('todolist.urls')),
     path('admin/', admin.site.urls),
 ]
