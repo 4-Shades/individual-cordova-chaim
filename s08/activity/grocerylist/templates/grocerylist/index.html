@@ -1,0 +1,12 @@
+{% if groceryitem_list %}
+    <ul>
+    {% for groceryitem in groceryitem_list %}
+        <li>
+           <a href="/groceryitem/{{groceryitem.id}}">{{groceryitem.item_name }}</a>
+        </li>
+    {% endfor %}
+    </ul>
+
+{% else %}
+    <p>No tasks have been created</p>
+{% endif %}

@@ -1,0 +1,12 @@
+{% if todoitem_list %}
+    <ul>
+    {% for todoitem in todoitem_list %}
+        <li>
+           <a href="/todoitem/{{todoitem.id}}">{{todoitem.task_name }}</a>>
+        </li>
+    {% endfor %}
+    </ul>
+
+{% else %}
+    <p>No tasks have been created</p>
+{% endif %}
