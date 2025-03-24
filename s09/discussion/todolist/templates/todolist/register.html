@@ -1,0 +1,13 @@
+<!-- Miniactivity
+    -Use h1 tag to display "User Successfully Created"
+    -Use p tag to DYNAMICALLY RENDER "The account for <first_name> <last_name> has been successfully created."
+    -->
+{% if is_user_registered == False %}
+    <h1>Duplicate User Found</h1>
+    <p>A duplicate user has been found, user creation unsuccessful.</p>
+{% else %}
+    <h1>  User Successfully Created </h1>
+
+    <p> The account for {{ user.first_name }} {{ user.last_name }} 
+    has been successfully created. </p>
+{% endif %}
