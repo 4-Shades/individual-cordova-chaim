@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %} Register {% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col-6 offset-3">
+                <h1 class="text-center my-3">Register</h1>
+                {% if error == True %}
+                    <h1>Duplicate User Found</h1>
+                    <p>A duplicate user has been found, user creation unsuccessful.</p>
+                {% endif %}
+                <form action="{% url 'todolist:register' %}" method="post">
+                    <!-- csrf occurs when a malicious website contains a link, a form button or some JS that is intended to perform 
+                    some action to our website, using credentials of a logged-in user -->
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="username">Username:</label>
+                        <input type="text" class="form-control" id="username" name="username" value="{{ username }}" maxlength="20" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="first_name">First Name:</label>
+                        <input type="text" class="form-control" id="first_name" name="first_name" value="{{ first_name }}" maxlength="20" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="last_name">Last Name:</label>
+                        <input type="text" class="form-control" id="last_name" name="last_name" value="{{ last_name }}" maxlength="20" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email">Email:</label>
+                        <input type="text" class="form-control" id="email" name="email" value="{{ email }}" maxlength="20" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password">Password:</label>
+                        <input type="text" class="form-control" id="password" name="password" value="{{ password }}" maxlength="20" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirm_password">Confirm Password:</label>
+                        <input type="text" class="form-control" id="confirm_password" name="confirm_password" value="{{ confirm_password }}" maxlength="20" required>
+                    </div>
+                        <div class="text-center my-3">
+                        <input class="btn btn-success" type="submit" value="Register">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>  
+{% endblock %}
+<!-- Miniactivity
+    -Use h1 tag to display "User Successfully Created"
+    -Use p tag to DYNAMICALLY RENDER "The account for <first_name> <last_name> has been successfully created."
+    -->

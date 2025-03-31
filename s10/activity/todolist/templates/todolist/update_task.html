@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %} {% endblock %}
+
+{%block content %}
+    {% if user.is_anonymous == False %}
+        <div class="container">
+            <div class="row">
+                <div class="col-6 offset-3">
+                    <h1 class="text-center my-3">Update Task</h1>
+                    {%if error == True %}
+                        <p class="text-danger">Task not foud!</p>
+                    {% endif %}
+
+                    <form action="{% url 'todolist:update_task' todoitem_id %}" method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="task_name">Task Name:</label>
+                            <input type="text" class="form-control" name="task_name" 
+                            value="{{ task_name }}" maxlength="50" required> 
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description">Description:</label>
+                            <textarea type="text" class="form-control" name="description" 
+                            value="{{ description }}" maxlength="50" required> </textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="status">Status:</label>
+                            <input type="text" class="form-control" name="status" 
+                            value="{{ status }}" maxlength="50" required>
+                        </div>
+
+                        <div class="text-center-3">
+                            <input type="submit" class="btn btn-success" value="Update Task">
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <h1 class="text-center my-3">You are not authorized to access this page</h1>
+        <p class="text-center">Kindly login <a href="{% url 'todolist:login' %}">here</a></p>
+    {% endif %}
+{% endblock %}

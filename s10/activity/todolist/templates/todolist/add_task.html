@@ -1,0 +1,36 @@
+
+{% extends 'base.html' %}
+
+{% block title %} Add Task {% endblock %}
+
+{% block content %}
+    <div class="container">
+        <div class="row">
+            <div class="col-6 offset-3">
+                <h1 class="text-center my-3"> Add a Task</h1>
+                {% if error == True %}
+                    <p class="text-danger">Duplicate Task Found!</p>
+                {% endif %}
+                <form action="{% url 'todolist:add_task' %}" method='post'>
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label for="task_name">Task Name:</label>
+                        <input type="text" class="form-control" 
+                        id="task_name" name="task_name" value="{{ task_name }}" maxlength="50" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description">Description:</label>
+                        <textarea class="form-control" id="description" name="description" 
+                        value="{{ description }}" required>{{ task_description }}</textarea>
+                    </div>
+
+                    <div class="text-center">
+                        <input type="submit" class="btn btn-success" value="Add Task">
+                    </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
