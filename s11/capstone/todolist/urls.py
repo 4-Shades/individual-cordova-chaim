@@ -17,8 +17,8 @@ urlpatterns = [
     path('add_task', views.add_task, name='add_task'),
     path('add_event', views.add_event, name='add_event'),
     path('update_profile', views.update_profile, name='update_profile'),
-    path('<int:todoitem_id>/', views.todoitem, name='viewtodoitem'),
+    path('todoitem/<int:todoitem_id>/', views.todoitem, name='viewtodoitem'),
     path('<int:todoitem_id>/edit', views.update_task, name='update_task'),
     path('<int:todoitem_id>/delete', views.delete_task, name='delete_task'),
-    path('<int:event_id>/', views.event, name='viewevent'),
+    path('events/<int:event_id>/', views.event, name='viewevent'),
 ] 

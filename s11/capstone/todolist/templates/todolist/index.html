@@ -24,7 +24,7 @@
                 <ul class="list-group col-lg-2 offset-lg-5 text-center"> 
                     {% for event in event_list %}
                         <li class="list-group-item">
-                            <a href="{% url 'todolist:viewevent' event.id %}" class="text-decoration-none">{{event.task_name }}</a>
+                            <a href="{% url 'todolist:viewevent' event.id %}" class="text-decoration-none">{{event.event_name }}</a>
                         </li>
                     {% endfor %}
                 </ul>

@@ -33,3 +33,4 @@ class UpdateProfileForm(forms.Form):
     first_name = forms.CharField(label='First Name', max_length=20)
     last_name = forms.CharField(label='Last Name', max_length=20)
     password = forms.CharField(label='Password', max_length=20)
+    confirm_password = forms.CharField(label='Confirm Password', max_length=20)

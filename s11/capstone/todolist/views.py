@@ -17,8 +17,10 @@ from .forms import RegisterForm, LoginForm, AddTaskForm, UpdateTaskForm, AddEven
 def index(request):
     # retrieves all objects in ToDoItem Table that belongs to the authenticated user
     todoitem_list = ToDoItem.objects.filter(user_id=request.user.id)
+    event_list = Events.objects.filter(user_id=request.user.id)
     context = { 
         "todoitem_list": todoitem_list,
+        "event_list": event_list,
         "user": request.user
     }
     return render(request, "todolist/index.html", context)
@@ -273,8 +275,8 @@ def add_event(request):
             Events.objects.create(
                 event_name=event_name,
                 description=description,
-                date_created=timezone.now(),
-                user = request.user.id
+                event_date=timezone.now(),
+                user_id = request.user.id
             )
             return redirect("todolist:index")
         else:
@@ -286,38 +288,51 @@ def add_event(request):
 def update_profile(request):
     context = {}
     user = User.objects.filter(pk=request.user.id)
-    print(user[0],request.user.id) 
+    user = user[0]
+    print(user.username,user.password,request.user.id) 
     is_user_authenticated = False
 
-    user = authenticate(username=user[0].username, password=user[0].password)
-
+    # user = authenticate(username=user[0].username, password=user[0].password)
+    # print(user)
 
     if request.method == "POST":
         form = UpdateProfileForm(request.POST)
 
         if form.is_valid() == False:
             form = UpdateProfileForm()
+            
         
-        else:
+        elif user is not None:
+            
 
-            if user is not None:
-                authenticated_user = User.objects.get(username=user.username)
-                authenticated_user.first_name = form.cleaned_data["first_name"]
-                authenticated_user.last_name = form.cleaned_data["last_name"]
-                authenticated_user.set_password(form.cleaned_data["password"])
+            user.first_name = form.cleaned_data["first_name"]
+            user.last_name = form.cleaned_data["last_name"]
+           
+            password = form.cleaned_data["password"]
+            confirm_password = form.cleaned_data["confirm_password"]
 
-                password = form.cleaned_data["password"]
-                confirm_password = form.cleaned_data["confirm_password"]
-
-                if password != confirm_password:
+            if password != confirm_password:
+                context = {
+                    "error": True
+                }
+                return redirect("todolist:update_profile")
+            else:
+                user.set_password(password)
+                user.save()
+                updated_user = authenticate(username=user.username, password=password)
+                if updated_user is not None:
+                    login(request, updated_user)
+                    return redirect("todolist:index")
+                else:
                     context = {
                         "error": True
                     }
-                    return redirect("todolist:update_profile")
-                else:
-                    authenticated_user.save()
-                    is_user_authenticated = True
+                is_user_authenticated = True
+                context = {
+                    "is_user_authenticated": is_user_authenticated,
+                }
+        else:
             context = {
-                is_user_authenticated: is_user_authenticated
+                "form.errors": form.errors
             }    
     return render(request, "todolist/update_profile.html", context)
