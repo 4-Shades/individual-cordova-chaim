@@ -8,12 +8,15 @@ from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import redirect
 from django.forms.models import model_to_dict
 
+from django.utils import timezone
+
 # Local imports
 from .models import ToDoItem
-from .forms import LoginForm
+from .forms import LoginForm, AddTaskForm, UpdateTaskForm
+
 def index(request):
-    # retrieves all objects in ToDoItem Table
-    todoitem_list = ToDoItem.objects.all()
+    # retrieves all objects in ToDoItem Table that belongs to the authenticated user
+    todoitem_list = ToDoItem.objects.filter(user_id=request.user.id)
     context = { 
         "todoitem_list": todoitem_list,
         "user": request.user
@@ -139,3 +142,97 @@ def logout_view(request):
     logout(request)
     return redirect("todolist:index")
 
+
+# Miniactivity
+    # create add_task view with the following business logic:
+    # it will receive a request object
+    # create an empty context dictionary
+    # if the method of the request object is POST, instantiate AddTaskForm() class with request.POST as parameters and store it inside "form" variable
+    # if the is_valid() method in the form is False,
+        # instantiate AddTaskForm() class with no parameters and store it inside "form" variable
+    # else,
+        # create task_name annd description variables and store the filtered data from the form using form.cleaned_data
+        # check for duplicates in ToDoItem table using ToDoItem.objects.filter(task_name) with the value of task_name coming from the task_name variable
+        # if there are no duplicates,
+            # create the task using ToDoItem.objects.create() with three arguments
+                # task_name = task_name variable
+                # description = description variable
+                # date_created = timezone.now()
+            # redirect to "index" path
+        # else
+            # add a field in the context dictionary with "error" and True as its value
+        # render the request, add_Task template, and context
+
+def add_task(request):
+
+    context = {}
+
+    if request.method == "POST":
+        form = AddTaskForm(request.POST)
+
+        if form.is_valid() == False:
+            form = AddTaskForm()
+
+        else:
+            task_name = form.cleaned_data["task_name"]
+            description = form.cleaned_data["description"]
+            
+        # checks the database if a task already exists
+        # by default the "filter" method searches for records that are case sensitive
+        duplicates = ToDoItem.objects.filter(task_name=task_name)
+
+            # if todoitem does not contain any duplicates
+        if not duplicates:
+            # creates an object based on the "ToDoItem" model and saves the record in the database
+            ToDoItem.objects.create(
+                task_name=task_name,
+                description=description,
+                date_created=timezone.now(),
+                user_id = request.user.id
+            )
+            return redirect("todolist:index")
+        else:
+            context = {
+                "error": True
+            }
+    return render(request, "todolist/add_task.html", context)
+
+def update_task(request, todoitem_id):
+    todoitem = ToDoItem.objects.filter(pk=todoitem_id)
+
+    context = {
+        'user': request.user,
+        'todoitem_id': todoitem_id,
+        'task_name': todoitem[0].task_name,
+        'description': todoitem[0].description,
+        'status': todoitem[0].status,
+    }
+
+    if request.method == "POST":
+        form = UpdateTaskForm(request.POST)
+
+        if form.is_valid() == False:
+            form = UpdateTaskForm()
+        else:
+            task_name = form.cleaned_data["task_name"]
+            description = form.cleaned_data["description"]
+            status = form.cleaned_data["status"]
+
+            if todoitem:
+                # change the field of the found object with the data from the form
+                todoitem[0].task_name = task_name
+                todoitem[0].description = description
+                todoitem[0].status = status
+                todoitem[0].save()
+                return redirect("todolist:index")
+            else:
+                context = {
+                    "error": True
+                }
+        
+
+    return render(request, 'todolist/update_task.html', context)
+
+def delete_task(request, todoitem_id):
+    todoitem = ToDoItem.objects.filter(pk=todoitem_id).delete()
+    return redirect("todolist:index")

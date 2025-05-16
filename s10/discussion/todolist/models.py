@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import User
 
 # Models
 # each model is represented by a class that subclasses django.db.models.Model
@@ -11,3 +12,5 @@ class ToDoItem(models.Model):
 	description = models.CharField(max_length = 200)
 	status = models.CharField(max_length = 50, default = "pending")
 	date_created = models.DateTimeField('date created')
+	# link a foreign key id to a user who created the task
+	user = models.ForeignKey(User, on_delete=models.CASCADE, default="")

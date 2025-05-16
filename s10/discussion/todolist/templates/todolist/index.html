@@ -21,12 +21,13 @@
             </div>
         </div>
 
+    {% elif user.is_anonymous == True %}
+    <h1 class="text-center my-3">You are not authorized to access this page</h1>
+    <p class="text-center">Kindly login <a href="login">here</a></p>
+
     {% elif todoitem_list.count == 0 and user %}
 
         <p>No tasks have been created</p>
-    
-    {% else %}
-        <h1 class="text-center my-3">You are not authorized to access this page</h1>
-        <p class="text-center">Kindly login <a href="login">here</a></p>
+
     {% endif %}
 {% endblock %}
